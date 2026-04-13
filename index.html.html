@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VENTU — Aplicações de Marca</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap');
+:root{--bg:#F5F0EB;--bg-warm:#EDE7DF;--bg-card:#FDFBF9;--cream:#FAF7F2;--brown-900:#1E1A16;--brown-800:#3D2B1F;--brown-700:#5A4030;--brown-600:#6B4F3A;--brown-500:#8C6D52;--brown-400:#9C8570;--brown-300:#B8A594;--brown-200:#C4B5A5;--brown-100:#DDD5CB;--brown-50:#EDE7DF;--green-900:#1A2E1A;--green-800:#2D4A2D;--green-700:#3D6B3D;--green-600:#4A7A4A;--green-500:#5A8F5A;--green-400:#6EA86E;--green-300:#8FC08F;--green-200:#B5D6B5;--green-100:#D4E8D4;--green-50:#EAF3EA}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--brown-800);-webkit-font-smoothing:antialiased}
+.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4rem 2rem;background:var(--brown-900)}
+.cover-logo{margin-bottom:2rem;opacity:0;animation:fadeUp .8s ease forwards .3s}
+.cover-tagline{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:var(--green-500);opacity:0;animation:fadeUp .8s ease forwards .6s}
+.cover-meta{margin-top:3rem;font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.2em;color:var(--brown-600);opacity:0;animation:fadeUp .8s ease forwards .8s}
+.container{max-width:1000px;margin:0 auto;padding:0 2rem}
+section{padding:5rem 0}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--green-600);margin-bottom:1rem}
+h2{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:700;color:var(--brown-800);margin-bottom:.6rem;letter-spacing:.02em}
+.section-desc{color:var(--brown-500);font-size:.9rem;max-width:480px;line-height:1.7;margin-bottom:2.5rem}
+.logo-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.logo-card{border-radius:12px;display:flex;align-items:center;justify-content:center;padding:3rem 2rem;position:relative;min-height:240px;transition:transform .3s ease}
+.logo-card:hover{transform:scale(1.01)}
+.logo-card.light{background:var(--cream);border:1px solid var(--brown-100)}
+.logo-card.dark{background:var(--brown-900)}
+.logo-card.green{background:var(--green-900)}
+.logo-card.warm{background:var(--brown-50);border:1px solid var(--brown-100)}
+.card-label{position:absolute;top:14px;left:18px;font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase}
+.light .card-label,.warm .card-label{color:var(--brown-300)}
+.dark .card-label,.green .card-label{color:rgba(255,255,255,.2)}
+.app-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.app-card{border-radius:12px;overflow:hidden;position:relative;transition:transform .3s ease}
+.app-card:hover{transform:scale(1.01)}
+.app-label{position:absolute;top:14px;left:18px;font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;z-index:2}
+.tag-card{background:var(--cream);border:1px solid var(--brown-100);padding:2.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tag-mock{width:220px;background:white;border:1px solid var(--brown-100);border-radius:3px;padding:1.8rem 1.5rem;text-align:center}
+.tag-line{width:100%;height:1px;background:var(--brown-100);margin:1rem 0}
+.insta-card{background:var(--brown-900);padding:2rem;display:flex;flex-direction:column;gap:.8rem}
+.insta-header{display:flex;align-items:center;gap:.8rem}
+.insta-avatar{width:44px;height:44px;border-radius:50%;background:var(--green-800);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.insta-stats{display:flex;gap:1.5rem;padding:.5rem 0}
+.insta-stat-num{font-size:.8rem;font-weight:600;color:var(--cream)}
+.insta-stat-label{font-size:.6rem;color:var(--brown-400)}
+.insta-bio{font-size:.72rem;color:var(--brown-200);line-height:1.5}
+.insta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-radius:4px;overflow:hidden}
+.insta-post{aspect-ratio:1}
+.pack-card{padding:3rem;display:flex;align-items:center;justify-content:center;min-height:300px}
+.pack-box{width:240px;border-radius:8px;padding:2.5rem 2rem;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.biz-card{border-radius:8px;padding:2rem;display:flex;flex-direction:column;min-height:180px;aspect-ratio:1.75;position:relative}
+.biz-front{background:var(--brown-900);align-items:center;justify-content:center;gap:.5rem}
+.biz-back{background:var(--cream);border:1px solid var(--brown-100);justify-content:space-between}
+.biz-back-top{display:flex;align-items:center;gap:.6rem}
+.biz-back-info{display:flex;flex-direction:column;gap:.3rem}
+.biz-info-line{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.05em}
+.biz-back-bottom{display:flex;justify-content:space-between;align-items:flex-end}
+.badges-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem}
+.badge-card{border-radius:12px;padding:2rem;display:flex;align-items:center;justify-content:center;min-height:170px}
+.icon-row{display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+.icon-card{border-radius:12px;width:80px;height:80px;display:flex;align-items:center;justify-content:center}
+.palette-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-radius:12px;overflow:hidden;margin-bottom:1.5rem}
+.palette-swatch{height:100px;display:flex;flex-direction:column;justify-content:flex-end;padding:.5rem .6rem}
+.swatch-name{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.08em;font-weight:500}
+.swatch-hex{font-family:'JetBrains Mono',monospace;font-size:.5rem;opacity:.7}
+.palette-usage{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.usage-card{border-radius:10px;padding:1.5rem;min-height:100px}
+.usage-label{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.6rem}
+.usage-desc{font-size:.78rem;line-height:1.5}
+.footer{text-align:center;padding:3rem 2rem;font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brown-300);border-top:1px solid var(--brown-100)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{opacity:0;transform:translateY(15px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.divider{width:100%;height:1px;background:var(--brown-100);margin:4rem 0}
+@media(max-width:768px){.logo-grid,.app-grid,.card-grid{grid-template-columns:1fr}.badges-row{grid-template-columns:1fr 1fr}.palette-grid{grid-template-columns:repeat(3,1fr)}.palette-usage{grid-template-columns:1fr}}
+@media print{.cover{min-height:auto;padding:3rem}section{padding:2rem 0}.fade-in{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="cover-logo">
+<svg width="200" height="220" viewBox="0 0 200 220">
+<polygon points="100,10 142,90 130,90 100,24 70,90 58,90" fill="#EDE7DF"/>
+<path d="M118,30 C134,26 150,34 160,48" stroke="#6EA86E" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M114,46 C130,42 148,50 158,64" stroke="#6EA86E" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.55"/>
+<path d="M110,62 C122,58 136,62 146,72" stroke="#6EA86E" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.3"/>
+<text x="100" y="130" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="36" letter-spacing="8" fill="#EDE7DF">VENTU</text>
+<line x1="58" y1="144" x2="142" y2="144" stroke="#4A7A4A" stroke-width="0.5"/>
+<text x="100" y="160" text-anchor="middle" font-family="'JetBrains Mono','Courier New',monospace" font-size="7.5" letter-spacing="2.5" fill="#6B4F3A">DESIGN E IMPRESSÃO 3D</text>
+</svg>
+</div>
+<div class="cover-tagline">Aplicações de marca</div>
+<div class="cover-meta">Documento interno · Abril 2026 · Fortaleza, CE</div>
+</div>
+
+<section class="fade-in"><div class="container">
+<div class="section-label">01 — Logo principal</div>
+<h2>Versões da marca</h2>
+<p class="section-desc">Monograma V + sopro integrado. O vento nasce do V e flui para fora — sem espiral, direto.</p>
+<div class="logo-grid">
+<div class="logo-card light"><span class="card-label">Fundo claro · Principal</span>
+<svg width="180" height="200" viewBox="0 0 180 200"><polygon points="90,10 128,84 117,84 90,23 63,84 52,84" fill="#3D2B1F"/><path d="M108,28 C122,24 138,32 148,44" stroke="#4A7A4A" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M104,44 C118,40 136,48 146,60" stroke="#4A7A4A" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.55"/><path d="M100,58 C112,54 126,58 136,68" stroke="#4A7A4A" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.3"/><text x="90" y="118" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="30" letter-spacing="7" fill="#3D2B1F">VENTU</text><line x1="52" y1="130" x2="128" y2="130" stroke="#4A7A4A" stroke-width="0.5"/><text x="90" y="144" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="6" letter-spacing="2" fill="#9C8570">DESIGN E IMPRESSÃO 3D</text></svg></div>
+<div class="logo-card dark"><span class="card-label">Fundo escuro</span>
+<svg width="180" height="200" viewBox="0 0 180 200"><polygon points="90,10 128,84 117,84 90,23 63,84 52,84" fill="#EDE7DF"/><path d="M108,28 C122,24 138,32 148,44" stroke="#6EA86E" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M104,44 C118,40 136,48 146,60" stroke="#6EA86E" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.55"/><path d="M100,58 C112,54 126,58 136,68" stroke="#6EA86E" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.3"/><text x="90" y="118" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="30" letter-spacing="7" fill="#EDE7DF">VENTU</text><line x1="52" y1="130" x2="128" y2="130" stroke="#6EA86E" stroke-width="0.5"/><text x="90" y="144" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="6" letter-spacing="2" fill="#5A4030">DESIGN E IMPRESSÃO 3D</text></svg></div>
+<div class="logo-card green"><span class="card-label">Fundo verde</span>
+<svg width="180" height="200" viewBox="0 0 180 200"><polygon points="90,10 128,84 117,84 90,23 63,84 52,84" fill="#D4E8D4"/><path d="M108,28 C122,24 138,32 148,44" stroke="#8FC08F" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M104,44 C118,40 136,48 146,60" stroke="#8FC08F" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.55"/><path d="M100,58 C112,54 126,58 136,68" stroke="#8FC08F" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.3"/><text x="90" y="118" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="30" letter-spacing="7" fill="#D4E8D4">VENTU</text><line x1="52" y1="130" x2="128" y2="130" stroke="#8FC08F" stroke-width="0.5"/><text x="90" y="144" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="6" letter-spacing="2" fill="#5A8F5A">DESIGN E IMPRESSÃO 3D</text></svg></div>
+<div class="logo-card warm"><span class="card-label">Fundo neutro</span>
+<svg width="180" height="200" viewBox="0 0 180 200"><polygon points="90,10 128,84 117,84 90,23 63,84 52,84" fill="#5A4030"/><path d="M108,28 C122,24 138,32 148,44" stroke="#4A7A4A" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M104,44 C118,40 136,48 146,60" stroke="#4A7A4A" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.55"/><path d="M100,58 C112,54 126,58 136,68" stroke="#4A7A4A" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.3"/><text x="90" y="118" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="30" letter-spacing="7" fill="#5A4030">VENTU</text><line x1="52" y1="130" x2="128" y2="130" stroke="#4A7A4A" stroke-width="0.5"/><text x="90" y="144" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="6" letter-spacing="2" fill="#9C8570">DESIGN E IMPRESSÃO 3D</text></svg></div>
+</div>
+<div class="section-label" style="margin-top:2rem">Ícone reduzido</div>
+<p style="font-size:.85rem;color:var(--brown-400);margin-bottom:1rem">Para favicon, avatar, bordado e aplicações menores.</p>
+<div class="icon-row">
+<div class="icon-card" style="background:var(--cream);border:1px solid var(--brown-100)"><svg width="40" height="44" viewBox="0 0 40 44"><polygon points="20,3 32,26 29,26 20,8 11,26 8,26" fill="#3D2B1F"/><path d="M28,10 C33,8 37,12 39,16" stroke="#4A7A4A" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M27,16 C32,14 36,18 38,22" stroke="#4A7A4A" stroke-width=".6" fill="none" stroke-linecap="round" opacity=".4"/></svg></div>
+<div class="icon-card" style="background:var(--brown-900)"><svg width="40" height="44" viewBox="0 0 40 44"><polygon points="20,3 32,26 29,26 20,8 11,26 8,26" fill="#EDE7DF"/><path d="M28,10 C33,8 37,12 39,16" stroke="#6EA86E" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M27,16 C32,14 36,18 38,22" stroke="#6EA86E" stroke-width=".6" fill="none" stroke-linecap="round" opacity=".4"/></svg></div>
+<div class="icon-card" style="background:var(--green-900)"><svg width="40" height="44" viewBox="0 0 40 44"><polygon points="20,3 32,26 29,26 20,8 11,26 8,26" fill="#D4E8D4"/><path d="M28,10 C33,8 37,12 39,16" stroke="#8FC08F" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M27,16 C32,14 36,18 38,22" stroke="#8FC08F" stroke-width=".6" fill="none" stroke-linecap="round" opacity=".4"/></svg></div>
+<div class="icon-card" style="background:var(--green-700);border-radius:50%"><svg width="36" height="40" viewBox="0 0 40 44"><polygon points="20,3 32,26 29,26 20,8 11,26 8,26" fill="#EAF3EA"/><path d="M28,10 C33,8 37,12 39,16" stroke="#B5D6B5" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M27,16 C32,14 36,18 38,22" stroke="#B5D6B5" stroke-width=".6" fill="none" stroke-linecap="round" opacity=".4"/></svg></div>
+</div>
+</div></section>
+
+<div class="container"><div class="divider"></div></div>
+
+<section class="fade-in"><div class="container">
+<div class="section-label">02 — Paleta de cores</div>
+<h2>Cores da marca</h2>
+<p class="section-desc">Todas as cores da identidade visual. Terrosos como base, verde como acento.</p>
+<div style="font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.15em;color:var(--brown-400);margin-bottom:.8rem;text-transform:uppercase">Terrosos — Base da marca</div>
+<div class="palette-grid">
+<div class="palette-swatch" style="background:#FAF7F2"><span class="swatch-name" style="color:#6B4F3A">Cream</span><span class="swatch-hex" style="color:#9C8570">#FAF7F2</span></div>
+<div class="palette-swatch" style="background:#EDE7DF"><span class="swatch-name" style="color:#6B4F3A">Sand</span><span class="swatch-hex" style="color:#9C8570">#EDE7DF</span></div>
+<div class="palette-swatch" style="background:#DDD5CB"><span class="swatch-name" style="color:#5A4030">Dust</span><span class="swatch-hex" style="color:#6B4F3A">#DDD5CB</span></div>
+<div class="palette-swatch" style="background:#C4B5A5"><span class="swatch-name" style="color:#3D2B1F">Clay</span><span class="swatch-hex" style="color:#5A4030">#C4B5A5</span></div>
+<div class="palette-swatch" style="background:#9C8570"><span class="swatch-name" style="color:#FAF7F2">Leather</span><span class="swatch-hex" style="color:#EDE7DF">#9C8570</span></div>
+<div class="palette-swatch" style="background:#8C6D52"><span class="swatch-name" style="color:#FAF7F2">Earth</span><span class="swatch-hex" style="color:#DDD5CB">#8C6D52</span></div>
+</div>
+<div class="palette-grid">
+<div class="palette-swatch" style="background:#6B4F3A"><span class="swatch-name" style="color:#EDE7DF">Bark</span><span class="swatch-hex" style="color:#B8A594">#6B4F3A</span></div>
+<div class="palette-swatch" style="background:#5A4030"><span class="swatch-name" style="color:#EDE7DF">Wood</span><span class="swatch-hex" style="color:#B8A594">#5A4030</span></div>
+<div class="palette-swatch" style="background:#3D2B1F"><span class="swatch-name" style="color:#C4B5A5">Coffee</span><span class="swatch-hex" style="color:#9C8570">#3D2B1F</span></div>
+<div class="palette-swatch" style="background:#1E1A16"><span class="swatch-name" style="color:#B8A594">Night</span><span class="swatch-hex" style="color:#8C6D52">#1E1A16</span></div>
+<div class="palette-swatch" style="background:#FDFBF9;border:1px solid #DDD5CB;border-radius:0"><span class="swatch-name" style="color:#6B4F3A">White</span><span class="swatch-hex" style="color:#9C8570">#FDFBF9</span></div>
+<div class="palette-swatch" style="background:#F5F0EB;border:1px solid #DDD5CB;border-radius:0"><span class="swatch-name" style="color:#6B4F3A">Linen</span><span class="swatch-hex" style="color:#9C8570">#F5F0EB</span></div>
+</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.15em;color:var(--green-600);margin-bottom:.8rem;margin-top:1.5rem;text-transform:uppercase">Verdes — Acento e identidade</div>
+<div class="palette-grid" style="grid-template-columns:repeat(5,1fr)">
+<div class="palette-swatch" style="background:#EAF3EA"><span class="swatch-name" style="color:#3D6B3D">Mist</span><span class="swatch-hex" style="color:#5A8F5A">#EAF3EA</span></div>
+<div class="palette-swatch" style="background:#D4E8D4"><span class="swatch-name" style="color:#2D4A2D">Sage</span><span class="swatch-hex" style="color:#3D6B3D">#D4E8D4</span></div>
+<div class="palette-swatch" style="background:#B5D6B5"><span class="swatch-name" style="color:#1A2E1A">Mint</span><span class="swatch-hex" style="color:#2D4A2D">#B5D6B5</span></div>
+<div class="palette-swatch" style="background:#8FC08F"><span class="swatch-name" style="color:#1A2E1A">Leaf</span><span class="swatch-hex" style="color:#2D4A2D">#8FC08F</span></div>
+<div class="palette-swatch" style="background:#6EA86E"><span class="swatch-name" style="color:#EAF3EA">Fern</span><span class="swatch-hex" style="color:#D4E8D4">#6EA86E</span></div>
+</div>
+<div class="palette-grid" style="grid-template-columns:repeat(5,1fr)">
+<div class="palette-swatch" style="background:#5A8F5A"><span class="swatch-name" style="color:#EAF3EA">Grove</span><span class="swatch-hex" style="color:#D4E8D4">#5A8F5A</span></div>
+<div class="palette-swatch" style="background:#4A7A4A"><span class="swatch-name" style="color:#D4E8D4">Forest</span><span class="swatch-hex" style="color:#8FC08F">#4A7A4A</span></div>
+<div class="palette-swatch" style="background:#3D6B3D"><span class="swatch-name" style="color:#D4E8D4">Canopy</span><span class="swatch-hex" style="color:#8FC08F">#3D6B3D</span></div>
+<div class="palette-swatch" style="background:#2D4A2D"><span class="swatch-name" style="color:#8FC08F">Shadow</span><span class="swatch-hex" style="color:#5A8F5A">#2D4A2D</span></div>
+<div class="palette-swatch" style="background:#1A2E1A"><span class="swatch-name" style="color:#8FC08F">Deep</span><span class="swatch-hex" style="color:#5A8F5A">#1A2E1A</span></div>
+</div>
+<div class="palette-usage">
+<div class="usage-card" style="background:var(--brown-900)"><div class="usage-label" style="color:var(--brown-500)">Uso primário</div><div class="usage-desc" style="color:var(--brown-200)">Night e Coffee para fundos escuros, embalagens e materiais premium.</div></div>
+<div class="usage-card" style="background:var(--cream);border:1px solid var(--brown-100)"><div class="usage-label" style="color:var(--brown-300)">Uso secundário</div><div class="usage-desc" style="color:var(--brown-600)">Cream e Sand para fundos claros, tags e materiais impressos.</div></div>
+<div class="usage-card" style="background:var(--green-900)"><div class="usage-label" style="color:var(--green-400)">Acento verde</div><div class="usage-desc" style="color:var(--green-200)">Forest e Fern para o sopro do logo, linhas e destaques.</div></div>
+</div>
+</div></section>
+
+<div class="container"><div class="divider"></div></div>
+
+<section class="fade-in"><div class="container">
+<div class="section-label">03 — Tag de produto</div>
+<h2>Etiquetas e tags</h2>
+<p class="section-desc">Tags para grinders, pipes e kits. Variações por linha e frente/verso.</p>
+<div class="app-grid">
+<div class="app-card tag-card"><span class="app-label" style="color:var(--brown-300)">Tag frente · Grinder</span>
+<div class="tag-mock">
+<svg width="160" height="110" viewBox="0 0 160 110"><polygon points="80,6 104,46 97,46 80,14 63,46 56,46" fill="#3D2B1F"/><path d="M95,16 C106,13 118,20 124,30" stroke="#4A7A4A" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M93,28 C104,25 116,32 122,42" stroke="#4A7A4A" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".5"/><path d="M90,40 C98,37 108,40 114,48" stroke="#4A7A4A" stroke-width=".5" fill="none" stroke-linecap="round" opacity=".25"/><text x="80" y="66" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="18" letter-spacing="5" fill="#3D2B1F">VENTU</text><line x1="42" y1="74" x2="118" y2="74" stroke="#4A7A4A" stroke-width=".4"/><text x="80" y="86" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="5" letter-spacing="1.5" fill="#9C8570">DESIGN E IMPRESSÃO 3D</text></svg>
+<div class="tag-line"></div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:.55rem;color:var(--brown-400);letter-spacing:.12em">REF V-GR01 · PLA+ PREMIUM</div>
+<div style="font-family:'DM Sans',sans-serif;font-size:.7rem;color:var(--brown-600);margin-top:.3rem">Grinder 4 partes · 55mm</div>
+</div></div>
+<div class="app-card tag-card" style="background:var(--brown-900);border:none"><span class="app-label" style="color:var(--brown-600)">Tag verso · Info técnica</span>
+<div class="tag-mock" style="background:var(--brown-900);border-color:var(--brown-700)">
+<div style="margin-bottom:1rem"><svg width="50" height="28" viewBox="0 0 50 28"><polygon points="25,2 35,18 33,18 25,5 17,18 15,18" fill="#EDE7DF"/><path d="M32,7 C36,5 39,8 40,12" stroke="#6EA86E" stroke-width=".7" fill="none" stroke-linecap="round"/></svg></div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:.5rem;color:var(--brown-400);letter-spacing:.1em;line-height:2;text-align:left;padding:0 .5rem"><div>MATERIAL · PLA+ PREMIUM</div><div>PROCESSO · FDM 0.12MM</div><div>ACABAMENTO · LIXADO + ACETONA</div><div>PESO · 42G</div></div>
+<div style="width:100%;height:1px;background:var(--brown-700);margin:.8rem 0"></div>
+<div style="font-family:'DM Sans',sans-serif;font-size:.6rem;color:var(--brown-500);line-height:1.5">Feito em Fortaleza, CE<br>Design e Impressão 3D</div>
+</div></div>
+<div class="app-card tag-card" style="background:var(--green-900);border:none"><span class="app-label" style="color:var(--green-400)">Tag frente · Pipe</span>
+<div class="tag-mock" style="background:var(--green-900);border-color:var(--green-700)">
+<svg width="160" height="110" viewBox="0 0 160 110"><polygon points="80,6 104,46 97,46 80,14 63,46 56,46" fill="#D4E8D4"/><path d="M95,16 C106,13 118,20 124,30" stroke="#8FC08F" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M93,28 C104,25 116,32 122,42" stroke="#8FC08F" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".5"/><text x="80" y="66" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="18" letter-spacing="5" fill="#D4E8D4">VENTU</text><line x1="42" y1="74" x2="118" y2="74" stroke="#5A8F5A" stroke-width=".4"/><text x="80" y="86" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="5" letter-spacing="1.5" fill="#5A8F5A">DESIGN E IMPRESSÃO 3D</text></svg>
+<div style="width:100%;height:1px;background:var(--green-700);margin:.8rem 0"></div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:.55rem;color:var(--green-400);letter-spacing:.12em">REF V-PP02 · PETG</div>
+<div style="font-family:'DM Sans',sans-serif;font-size:.7rem;color:var(--green-200);margin-top:.3rem">Pipe Pocket · Série 01</div>
+</div></div>
+<div class="app-card tag-card" style="background:var(--brown-50);border:1px solid var(--brown-100)"><span class="app-label" style="color:var(--brown-300)">Tag frente · Kit</span>
+<div class="tag-mock">
+<svg width="160" height="110" viewBox="0 0 160 110"><polygon points="80,6 104,46 97,46 80,14 63,46 56,46" fill="#5A4030"/><path d="M95,16 C106,13 118,20 124,30" stroke="#4A7A4A" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M93,28 C104,25 116,32 122,42" stroke="#4A7A4A" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".5"/><text x="80" y="66" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="18" letter-spacing="5" fill="#5A4030">VENTU</text><line x1="42" y1="74" x2="118" y2="74" stroke="#4A7A4A" stroke-width=".4"/><text x="80" y="86" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="5" letter-spacing="1.5" fill="#9C8570">DESIGN E IMPRESSÃO 3D</text></svg>
+<div class="tag-line"></div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:.55rem;color:var(--brown-400);letter-spacing:.12em">REF V-KT01 · COMBO</div>
+<div style="font-family:'DM Sans',sans-serif;font-size:.7rem;color:var(--brown-600);margin-top:.3rem">Kit Essencial · 3 peças</div>
+</div></div>
+</div>
+</div></section>
+
+<div class="container"><div class="divider"></div></div>
+
+<section class="fade-in"><div class="container">
+<div class="section-label">04 — Embalagem</div>
+<h2>Caixas e selos</h2>
+<p class="section-desc">Embalagens premium e selos para diferentes linhas.</p>
+<div class="app-grid" style="margin-bottom:1.5rem">
+<div class="app-card pack-card" style="background:var(--cream);border:1px solid var(--brown-100)"><span class="app-label" style="color:var(--brown-300)">Caixa · Light</span>
+<div class="pack-box" style="background:var(--brown-900)"><svg width="120" height="90" viewBox="0 0 120 90"><polygon points="60,4 82,40 77,40 60,12 43,40 38,40" fill="#EDE7DF"/><path d="M74,12 C82,10 90,16 94,22" stroke="#6EA86E" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M72,24 C80,22 90,28 94,34" stroke="#6EA86E" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".5"/><text x="60" y="58" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="16" letter-spacing="4" fill="#EDE7DF">VENTU</text><line x1="32" y1="64" x2="88" y2="64" stroke="#4A7A4A" stroke-width=".4"/><text x="60" y="76" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="4.5" letter-spacing="2.5" fill="#6B4F3A">GRINDER · SÉRIE 01</text></svg></div></div>
+<div class="app-card pack-card" style="background:var(--green-900)"><span class="app-label" style="color:var(--green-400)">Caixa · Green edition</span>
+<div class="pack-box" style="border:1px solid var(--green-700)"><svg width="120" height="90" viewBox="0 0 120 90"><polygon points="60,4 82,40 77,40 60,12 43,40 38,40" fill="#D4E8D4"/><path d="M74,12 C82,10 90,16 94,22" stroke="#8FC08F" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M72,24 C80,22 90,28 94,34" stroke="#8FC08F" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".5"/><text x="60" y="58" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="16" letter-spacing="4" fill="#D4E8D4">VENTU</text><line x1="32" y1="64" x2="88" y2="64" stroke="#5A8F5A" stroke-width=".4"/><text x="60" y="76" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="4.5" letter-spacing="2.5" fill="#5A8F5A">PIPE · SÉRIE 01</text></svg></div></div>
+</div>
+<div class="badges-row">
+<div class="badge-card" style="background:var(--cream);border:1px solid var(--brown-100)"><svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="48" fill="none" stroke="#3D2B1F" stroke-width="1"/><circle cx="55" cy="55" r="42" fill="none" stroke="#3D2B1F" stroke-width=".4"/><text x="55" y="30" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="4.5" letter-spacing="2.5" fill="#9C8570">EST. 2026</text><polygon points="55,34 68,56 65,56 55,40 45,56 42,56" fill="#3D2B1F"/><path d="M63,40 C68,38 72,42 74,46" stroke="#4A7A4A" stroke-width=".8" fill="none" stroke-linecap="round"/><text x="55" y="72" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="11" letter-spacing="3" fill="#3D2B1F">VENTU</text><text x="55" y="84" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="4" letter-spacing="2" fill="#9C8570">FORTALEZA · CE</text></svg></div>
+<div class="badge-card" style="background:var(--brown-900)"><svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="48" fill="none" stroke="#6B4F3A" stroke-width="1"/><circle cx="55" cy="55" r="42" fill="none" stroke="#6B4F3A" stroke-width=".4"/><text x="55" y="30" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="4.5" letter-spacing="2.5" fill="#6B4F3A">EST. 2026</text><polygon points="55,34 68,56 65,56 55,40 45,56 42,56" fill="#EDE7DF"/><path d="M63,40 C68,38 72,42 74,46" stroke="#6EA86E" stroke-width=".8" fill="none" stroke-linecap="round"/><text x="55" y="72" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="11" letter-spacing="3" fill="#EDE7DF">VENTU</text><text x="55" y="84" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="4" letter-spacing="2" fill="#5A4030">FORTALEZA · CE</text></svg></div>
+<div class="badge-card" style="background:var(--green-700)"><svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="48" fill="none" stroke="#B5D6B5" stroke-width="1"/><circle cx="55" cy="55" r="42" fill="none" stroke="#B5D6B5" stroke-width=".4"/><text x="55" y="30" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="4.5" letter-spacing="2.5" fill="#8FC08F">EST. 2026</text><polygon points="55,34 68,56 65,56 55,40 45,56 42,56" fill="#EAF3EA"/><path d="M63,40 C68,38 72,42 74,46" stroke="#B5D6B5" stroke-width=".8" fill="none" stroke-linecap="round"/><text x="55" y="72" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="11" letter-spacing="3" fill="#EAF3EA">VENTU</text><text x="55" y="84" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="4" letter-spacing="2" fill="#8FC08F">FORTALEZA · CE</text></svg></div>
+<div class="badge-card" style="background:var(--brown-50);border:1px solid var(--brown-100)"><svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="48" fill="none" stroke="#5A4030" stroke-width="1"/><circle cx="55" cy="55" r="42" fill="none" stroke="#5A4030" stroke-width=".4"/><text x="55" y="30" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="4.5" letter-spacing="2.5" fill="#9C8570">EST. 2026</text><polygon points="55,34 68,56 65,56 55,40 45,56 42,56" fill="#5A4030"/><path d="M63,40 C68,38 72,42 74,46" stroke="#4A7A4A" stroke-width=".8" fill="none" stroke-linecap="round"/><text x="55" y="72" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="11" letter-spacing="3" fill="#5A4030">VENTU</text><text x="55" y="84" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="4" letter-spacing="2" fill="#9C8570">FORTALEZA · CE</text></svg></div>
+</div>
+</div></section>
+
+<div class="container"><div class="divider"></div></div>
+
+<section class="fade-in"><div class="container">
+<div class="section-label">05 — Instagram</div>
+<h2>Presença digital</h2>
+<p class="section-desc">Perfil e mockup de post de lançamento.</p>
+<div class="app-grid">
+<div class="app-card insta-card"><span class="app-label" style="color:var(--brown-600)">@ventu.oficial</span>
+<div class="insta-header" style="margin-top:1rem"><div class="insta-avatar"><svg width="24" height="26" viewBox="0 0 24 26"><polygon points="12,2 18,16 16,16 12,6 8,16 6,16" fill="#D4E8D4"/><path d="M16,6 C19,5 21,8 22,11" stroke="#6EA86E" stroke-width=".7" fill="none" stroke-linecap="round"/></svg></div><div style="flex:1"><div style="font-size:.85rem;font-weight:600;color:var(--cream);letter-spacing:.03em">VENTU</div><div style="font-size:.65rem;color:var(--brown-400)">Design e Impressão 3D</div></div></div>
+<div class="insta-stats"><div><div class="insta-stat-num">—</div><div class="insta-stat-label">posts</div></div><div><div class="insta-stat-num">—</div><div class="insta-stat-label">seguidores</div></div><div><div class="insta-stat-num">—</div><div class="insta-stat-label">seguindo</div></div></div>
+<div class="insta-bio">Design e Impressão 3D · Fortaleza, CE<br>Acessórios premium em impressão 3D<br><span style="color:var(--green-400)">ventu.oficial</span></div>
+<div class="insta-grid"><div class="insta-post" style="background:var(--brown-700)"></div><div class="insta-post" style="background:var(--green-800)"></div><div class="insta-post" style="background:var(--brown-800)"></div><div class="insta-post" style="background:var(--green-900)"></div><div class="insta-post" style="background:var(--brown-600)"></div><div class="insta-post" style="background:var(--green-700)"></div><div class="insta-post" style="background:var(--brown-900)"></div><div class="insta-post" style="background:var(--green-800)"></div><div class="insta-post" style="background:var(--brown-700)"></div></div>
+</div>
+<div class="app-card" style="background:var(--brown-900);padding:2rem;display:flex;flex-direction:column;gap:1rem"><span class="app-label" style="color:var(--brown-600)">Post · Lançamento</span>
+<div style="margin-top:1.2rem;aspect-ratio:1;background:var(--green-900);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem">
+<svg width="120" height="100" viewBox="0 0 120 100"><polygon points="60,4 82,40 77,40 60,12 43,40 38,40" fill="#D4E8D4"/><path d="M74,12 C82,10 90,16 94,22" stroke="#8FC08F" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M72,24 C80,22 90,28 94,34" stroke="#8FC08F" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".5"/><text x="60" y="60" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="18" letter-spacing="5" fill="#D4E8D4">VENTU</text><text x="60" y="76" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="5" letter-spacing="1.5" fill="#5A8F5A">DESIGN E IMPRESSÃO 3D</text></svg>
+<div style="font-family:'DM Sans',sans-serif;font-size:.7rem;color:var(--green-200);letter-spacing:.1em">EM BREVE</div></div>
+<div style="display:flex;align-items:center;gap:.6rem"><div class="insta-avatar" style="width:28px;height:28px"><svg width="14" height="16" viewBox="0 0 14 16"><polygon points="7,1 11,10 10,10 7,3 4,10 3,10" fill="#D4E8D4"/></svg></div><div style="font-size:.7rem;color:var(--brown-200)"><span style="font-weight:600;color:var(--cream)">ventu.oficial</span> Algo novo tá chegando. Feito aqui, feito diferente.</div></div>
+</div>
+</div>
+</div></section>
+
+<div class="container"><div class="divider"></div></div>
+
+<section class="fade-in"><div class="container">
+<div class="section-label">06 — Cartão de visita</div>
+<h2>Frente e verso</h2>
+<p class="section-desc">Cartão institucional — sem nome pessoal. A frente carrega a marca, o verso comunica serviços e contato.</p>
+<div class="card-grid">
+<div class="biz-card biz-front"><span class="app-label" style="color:var(--brown-600)">Frente · Dark</span>
+<svg width="160" height="120" viewBox="0 0 160 120"><polygon points="80,6 106,48 100,48 80,14 60,48 54,48" fill="#EDE7DF"/><path d="M96,16 C106,13 116,20 120,28" stroke="#6EA86E" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M94,28 C104,25 114,32 118,40" stroke="#6EA86E" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".5"/><path d="M92,40 C100,37 108,40 112,46" stroke="#6EA86E" stroke-width=".6" fill="none" stroke-linecap="round" opacity=".25"/><text x="80" y="70" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="20" letter-spacing="5" fill="#EDE7DF">VENTU</text><line x1="48" y1="78" x2="112" y2="78" stroke="#4A7A4A" stroke-width=".4"/><text x="80" y="90" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="5.5" letter-spacing="1.5" fill="#5A4030">DESIGN E IMPRESSÃO 3D</text></svg></div>
+<div class="biz-card biz-back"><span class="app-label" style="color:var(--brown-300)">Verso · Light</span>
+<div class="biz-back-top" style="margin-top:1rem"><svg width="28" height="22" viewBox="0 0 28 22"><polygon points="14,1 21,14 19,14 14,4 9,14 7,14" fill="#3D2B1F"/><path d="M19,5 C22,4 24,7 25,10" stroke="#4A7A4A" stroke-width=".6" fill="none" stroke-linecap="round"/></svg><div style="font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;font-style:italic;color:var(--brown-600)">Sua headshop merece VENTU</div></div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:.5rem"><div style="font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.15em;color:var(--green-600)">ATACADO · SOB ENCOMENDA</div><div style="height:1px;background:var(--brown-100);width:100%"></div><div class="biz-info-line" style="color:var(--brown-500)">contato@ventu.com.br</div><div class="biz-info-line" style="color:var(--brown-500)">(85) 9 0000-0000</div><div class="biz-info-line" style="color:var(--brown-500)">ventu3d.com.br</div></div>
+<div class="biz-back-bottom"><div class="biz-info-line" style="color:var(--green-600);font-size:.5rem">@ventu.oficial</div></div></div>
+</div>
+<div class="card-grid" style="margin-top:1.5rem">
+<div class="biz-card biz-front" style="background:var(--green-900)"><span class="app-label" style="color:var(--green-600)">Frente · Green</span>
+<svg width="160" height="120" viewBox="0 0 160 120"><polygon points="80,6 106,48 100,48 80,14 60,48 54,48" fill="#D4E8D4"/><path d="M96,16 C106,13 116,20 120,28" stroke="#8FC08F" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M94,28 C104,25 114,32 118,40" stroke="#8FC08F" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".5"/><text x="80" y="70" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="20" letter-spacing="5" fill="#D4E8D4">VENTU</text><line x1="48" y1="78" x2="112" y2="78" stroke="#5A8F5A" stroke-width=".4"/><text x="80" y="90" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="5.5" letter-spacing="1.5" fill="#5A8F5A">DESIGN E IMPRESSÃO 3D</text></svg></div>
+<div class="biz-card biz-back" style="background:var(--brown-900);border:none"><span class="app-label" style="color:var(--brown-600)">Verso · Dark</span>
+<div class="biz-back-top" style="margin-top:1rem"><svg width="28" height="22" viewBox="0 0 28 22"><polygon points="14,1 21,14 19,14 14,4 9,14 7,14" fill="#EDE7DF"/><path d="M19,5 C22,4 24,7 25,10" stroke="#6EA86E" stroke-width=".6" fill="none" stroke-linecap="round"/></svg><div style="font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;font-style:italic;color:var(--brown-300)">Sua headshop merece VENTU</div></div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:.5rem"><div style="font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.15em;color:var(--green-500)">ATACADO · SOB ENCOMENDA</div><div style="height:1px;background:var(--brown-700);width:100%"></div><div class="biz-info-line" style="color:var(--brown-300)">contato@ventu.com.br</div><div class="biz-info-line" style="color:var(--brown-300)">(85) 9 0000-0000</div><div class="biz-info-line" style="color:var(--brown-300)">ventu3d.com.br</div></div>
+<div class="biz-back-bottom"><div class="biz-info-line" style="color:var(--green-500);font-size:.5rem">@ventu.oficial</div></div></div>
+</div>
+</div></section>
+
+<div class="footer">VENTU® · Design e Impressão 3D · Fortaleza, CE · Abril 2026</div>
+
+<script>
+const o=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&&e.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('.fade-in').forEach(e=>o.observe(e));
+</script>
+</body>
+</html>
